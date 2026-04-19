@@ -1,0 +1,20 @@
+{
+  "type": "rest",
+  "country": "Ukraine",
+  "daysCount": 7,
+  "nightsCount": 6,
+  "transport": "avia",
+  "hotelCharacteristics": [
+    {
+      "stars": 4,
+      "catering": "HB",
+      "roomCapacity": 2,
+      "hasTv": true,
+      "hasAirConditioning": true
+    }
+  ],
+  "cost": {
+    "amount": 1500.00,
+    "includedServices": "Flight, hotel, breakfast"
+  }
+}

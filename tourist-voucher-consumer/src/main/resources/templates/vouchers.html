@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourist Vouchers - Lab2</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; margin: 0; padding: 2rem; background: #0f1419; color: #e6edf3; }
+        h1 { color: #58a6ff; margin-bottom: 0.5rem; }
+        .subtitle { color: #8b949e; margin-bottom: 2rem; }
+        .voucher-card { background: #161b22; border: 1px solid #30363d; border-radius: 8px; padding: 1.5rem; margin-bottom: 1rem; }
+        .voucher-card h3 { margin: 0 0 0.5rem; color: #79c0ff; }
+        .meta { color: #8b949e; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .hotels { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #30363d; }
+        .hotel-tag { display: inline-block; background: #21262d; padding: 0.25rem 0.5rem; border-radius: 4px; margin-right: 0.5rem; margin-bottom: 0.5rem; font-size: 0.85rem; }
+        .cost { font-weight: 600; color: #3fb950; font-size: 1.1rem; }
+        .empty { color: #8b949e; text-align: center; padding: 3rem; }
+        .link-bar { margin-bottom: 2rem; }
+        .link-bar a { color: #58a6ff; text-decoration: none; margin-right: 1rem; }
+        .link-bar a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="link-bar">
+        <a href="http://localhost:8080/">Submit new voucher</a>
+        <a href="/">Refresh list</a>
+    </div>
+    <h1>Tourist Vouchers</h1>
+    <p class="subtitle">Vouchers stored in database (Consumer module, port 8081)</p>
+
+    <div th:if="${#lists.isEmpty(vouchers)}" class="empty">
+        No vouchers yet. Submit one via the API at <a href="http://localhost:8080/" style="color: #58a6ff;">http://localhost:8080/</a>
+    </div>
+
+    <div th:each="v : ${vouchers}" class="voucher-card">
+        <h3 th:text="|${v.type} — ${v.country}|">Type — Country</h3>
+        <div class="meta">
+            <span th:text="|${v.daysCount} days / ${v.nightsCount} nights|"></span>
+            · Transport: <span th:text="${v.transport}"></span>
+        </div>
+        <div class="cost"><span th:text="|€${v.costAmount}|"></span><span th:if="${v.costIncludedServices}" th:text="| — ${v.costIncludedServices}|"></span></div>
+        <div th:if="${v.hotelCharacteristics != null and !v.hotelCharacteristics.isEmpty()}" class="hotels">
+            <strong>Hotel:</strong>
+            <div th:each="hc : ${v.hotelCharacteristics}">
+                <span class="hotel-tag" th:text="|${hc.stars}★|"></span>
+                <span class="hotel-tag" th:if="${hc.catering}" th:text="|Catering: ${hc.catering}|"></span>
+                <span class="hotel-tag" th:if="${hc.roomCapacity}" th:text="|${hc.roomCapacity}-person room|"></span>
+                <span class="hotel-tag" th:if="${hc.hasTv}">TV</span>
+                <span class="hotel-tag" th:if="${hc.hasAirConditioning}">AC</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

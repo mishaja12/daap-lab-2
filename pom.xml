@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.lab2</groupId>
+    <artifactId>lab2-tourist-vouchers</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>Lab2 Tourist Vouchers</name>
+    <description>Distributed app with RabbitMQ for tourist vouchers (variant 13)</description>
+
+    <modules>
+        <module>tourist-voucher-api</module>
+        <module>tourist-voucher-consumer</module>
+    </modules>
+</project>
